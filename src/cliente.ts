@@ -77,6 +77,12 @@ export const cliente: DadosCliente = {
     endereco: 'Rua das Flores, 123 - Vila Mariana, São Paulo - SP',
     /** Mostrar um mapa do Google com o endereço acima? */
     mostrarMapa: true,
+    /**
+     * Posição exata no mapa, "latitude,longitude" (opcional, mas recomendado).
+     * Sem isso o Google adivinha pelo endereço e às vezes erra o ponto.
+     * Como pegar: no Google Maps, clique com o botão direito no lugar certo e clique nos números do topo.
+     */
+    coordenadas: '',
     /** Horário de funcionamento: uma linha por item. */
     horario: ['Terça a sexta: 9h às 19h', 'Sábado: 8h às 17h', 'Domingo e segunda: fechado'],
   },
@@ -243,6 +249,7 @@ interface DadosCliente {
     email: string;
     endereco: string;
     mostrarMapa: boolean;
+    coordenadas?: string;
     horario: string[];
   };
   redesSociais: { instagram: string; facebook: string; tiktok: string; youtube: string };
@@ -276,3 +283,12 @@ export const linkWhatsapp = cliente.contato.whatsapp
 
 /** Link de telefone (para ligar com um toque no celular). */
 export const linkTelefone = cliente.contato.telefone ? `tel:+55${cliente.contato.telefone.replace(/\D/g, '')}` : '';
+
+/** Ponto exato do mapa (coordenadas), sem espaços. Vazio se não foi preenchido. */
+export const coordenadas = (cliente.contato.coordenadas || '').replace(/\s/g, '');
+
+/** Link "abrir no Google Maps": usa as coordenadas quando existem, senão o endereço. */
+export const linkMaps =
+  coordenadas || cliente.contato.endereco
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coordenadas || cliente.contato.endereco)}`
+    : '';

@@ -79,6 +79,6 @@ npm run build    # confere se está tudo certo antes de publicar
 
 - Textos em português, site rápido e adaptado para celular
 - Botão do WhatsApp com mensagem já escrita, no topo, no meio, no fim e flutuante
-- Mapa do Google com o endereço, link para ligar com um toque
+- Mapa do Google com o endereço (preencha `coordenadas` para o ponto ficar exato), link para ligar com um toque
 - Título, descrição e dados do negócio prontos para o Google (SEO e "LocalBusiness")
 - Página de política de privacidade (LGPD) com o nome e e-mail do cliente

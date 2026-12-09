@@ -1,7 +1,7 @@
 // Menu do topo e rodapé, montados a partir de src/cliente.ts.
 // Os links do menu só aparecem se a seção correspondente existir.
 import { getPermalink } from './utils/permalinks';
-import { cliente, linkWhatsapp, linkTelefone } from './cliente';
+import { cliente, linkWhatsapp, linkTelefone, linkMaps } from './cliente';
 
 const ano = new Date().getFullYear();
 
@@ -40,7 +40,7 @@ export const footerData = {
         contato.email && { text: contato.email, href: `mailto:${contato.email}` },
         contato.endereco && {
           text: contato.endereco,
-          href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contato.endereco)}`,
+          href: linkMaps,
         },
       ].filter((l): l is { text: string; href: string } => Boolean(l)),
     },
