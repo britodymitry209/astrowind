@@ -103,6 +103,8 @@ export default defineConfig({
           title: { default: cliente.nome, template: `%s | ${cliente.nome}` },
           description: cliente.descricao,
           openGraph: { siteName: cliente.nome },
+          // Prévias não aparecem no Google.
+          ...(cliente.avisoPrevia ? { robots: { index: false, follow: false } } : {}),
         },
       },
       watchFiles: ['./src/cliente.ts'],

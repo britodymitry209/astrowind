@@ -19,7 +19,7 @@
  *  O guia completo está em GUIA-NOVO-CLIENTE.md.
  */
 
-export const cliente = {
+export const cliente: DadosCliente = {
   // --------------------------------------------------------------------------
   // 1. Identidade
   // --------------------------------------------------------------------------
@@ -42,6 +42,14 @@ export const cliente = {
 
   /** Emoji que aparece ao lado do nome quando não há logo. Deixe '' para nenhum. */
   emoji: '💇‍♀️',
+
+  /**
+   * Faixa de aviso no topo, para prévias mostradas a um possível cliente
+   * (ex.: 'Prévia de demonstração: fotos ilustrativas'). Enquanto tiver texto,
+   * o site também pede ao Google para não aparecer nas buscas.
+   * Deixe '' no site final.
+   */
+  avisoPrevia: '',
 
   // --------------------------------------------------------------------------
   // 2. Cores (código de cor em hexadecimal; escolha em https://coolors.co)
@@ -219,6 +227,47 @@ export const cliente = {
 // ----------------------------------------------------------------------------
 //  A partir daqui é código: não precisa mexer.
 // ----------------------------------------------------------------------------
+
+interface DadosCliente {
+  nome: string;
+  descricao: string;
+  enderecoDoSite: string;
+  logo: string;
+  emoji: string;
+  avisoPrevia: string;
+  cores: { principal: string; secundaria: string; destaque: string };
+  contato: {
+    whatsapp: string;
+    mensagemWhatsapp: string;
+    telefone: string;
+    email: string;
+    endereco: string;
+    mostrarMapa: boolean;
+    horario: string[];
+  };
+  redesSociais: { instagram: string; facebook: string; tiktok: string; youtube: string };
+  topo: {
+    chamada: string;
+    titulo: string;
+    subtitulo: string;
+    botaoWhatsapp: string;
+    botaoSecundario: string;
+    imagem: string;
+    descricaoImagem: string;
+  };
+  servicos: { titulo: string; subtitulo: string; lista: { nome: string; descricao: string; icone: string }[] };
+  sobre: {
+    titulo: string;
+    texto: string;
+    imagem: string;
+    descricaoImagem: string;
+    diferenciais: { titulo: string; descricao: string }[];
+  };
+  numeros: { valor: string; legenda: string }[];
+  depoimentos: { titulo: string; lista: { nome: string; texto: string; estrelas: number }[] };
+  perguntas: { pergunta: string; resposta: string }[];
+  chamadaFinal: { titulo: string; subtitulo: string };
+}
 
 /** Link que abre a conversa no WhatsApp com a mensagem já escrita. */
 export const linkWhatsapp = cliente.contato.whatsapp
