@@ -4,7 +4,7 @@ import { Icon } from 'astro-icon/components';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
 import Button from '~/components/ui/Button.astro';
-import { cliente, linkWhatsapp, linkTelefone } from '~/cliente';
+import { cliente, linkWhatsapp, linkTelefone, linkMaps, coordenadas } from '~/cliente';
 
 export interface Props {
   id?: string;
@@ -28,13 +28,13 @@ const itens = [
     icone: 'tabler:map-pin',
     titulo: 'Endereço',
     texto: contato.endereco,
-    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contato.endereco)}`,
+    href: linkMaps,
   },
 ].filter(Boolean) as Array<{ icone: string; titulo: string; texto: string; href: string }>;
 
 const mapa =
-  contato.mostrarMapa && contato.endereco
-    ? `https://www.google.com/maps?q=${encodeURIComponent(contato.endereco)}&output=embed`
+  contato.mostrarMapa && (coordenadas || contato.endereco)
+    ? `https://www.google.com/maps?q=${encodeURIComponent(coordenadas || contato.endereco)}&z=17&hl=pt-BR&output=embed`
     : '';
 ---
 
