@@ -1,0 +1,20 @@
+---
+// Botão flutuante do WhatsApp, fixo no canto da tela em todas as páginas.
+import { Icon } from 'astro-icon/components';
+import { linkWhatsapp } from '~/cliente';
+---
+
+{
+  linkWhatsapp && (
+    <a
+      href={linkWhatsapp}
+      target="_blank"
+      rel="noopener"
+      aria-label="Conversar pelo WhatsApp"
+      title="Conversar pelo WhatsApp"
+      class="fixed z-50 bottom-5 right-5 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-110 transition-transform motion-reduce:transition-none"
+    >
+      <Icon name="tabler:brand-whatsapp" class="w-8 h-8" />
+    </a>
+  )
+}

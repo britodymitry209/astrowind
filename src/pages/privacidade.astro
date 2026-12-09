@@ -1,0 +1,40 @@
+---
+// Política de privacidade simples, adequada à LGPD para sites informativos.
+// Revise com o cliente se o site passar a coletar outros dados (formulários, loja etc.).
+import Layout from '~/layouts/PageLayout.astro';
+import { cliente } from '~/cliente';
+
+const { nome, contato } = cliente;
+const canal = contato.email ? `pelo e-mail ${contato.email}` : 'pelos nossos canais de contato';
+---
+
+<Layout metadata={{ title: 'Política de privacidade' }}>
+  <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl">
+    <h1 class="font-bold font-heading text-4xl md:text-5xl leading-tighter tracking-tighter mb-8">
+      Política de privacidade
+    </h1>
+    <div class="prose prose-lg max-w-none dark:prose-invert">
+      <p>
+        Esta página explica como o site de <strong>{nome}</strong> trata as informações de quem o visita, de acordo com a
+        Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+      </p>
+      <h2>Quais dados coletamos</h2>
+      <p>
+        Este site é informativo e não pede cadastro. Quando você clica no botão do WhatsApp, liga ou envia um e-mail, os
+        dados que você escolher compartilhar (como nome e telefone) são usados apenas para responder ao seu contato e
+        agendar atendimentos.
+      </p>
+      <h2>Serviços de terceiros</h2>
+      <p>
+        O site pode exibir um mapa do Google Maps e links para redes sociais e para o WhatsApp. Ao usá-los, essas
+        empresas podem coletar dados conforme as políticas de privacidade delas.
+      </p>
+      <h2>Compartilhamento</h2>
+      <p>Não vendemos nem repassamos seus dados a terceiros.</p>
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode pedir a qualquer momento para consultar, corrigir ou apagar seus dados entrando em contato {canal}.
+      </p>
+    </div>
+  </section>
+</Layout>

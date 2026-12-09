@@ -1,168 +1,61 @@
-import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
+// Menu do topo e rodapé, montados a partir de src/cliente.ts.
+// Os links do menu só aparecem se a seção correspondente existir.
+import { getPermalink } from './utils/permalinks';
+import { cliente, linkWhatsapp, linkTelefone } from './cliente';
+
+const ano = new Date().getFullYear();
+
+const secoes = [
+  { text: 'Serviços', href: getPermalink('/#servicos'), mostrar: cliente.servicos.lista.length > 0 },
+  { text: 'Sobre', href: getPermalink('/#sobre'), mostrar: Boolean(cliente.sobre.texto) },
+  { text: 'Depoimentos', href: getPermalink('/#depoimentos'), mostrar: cliente.depoimentos.lista.length > 0 },
+  { text: 'Dúvidas', href: getPermalink('/#duvidas'), mostrar: cliente.perguntas.length > 0 },
+  { text: 'Contato', href: getPermalink('/#contato'), mostrar: true },
+];
 
 export const headerData = {
-  links: [
-    {
-      text: 'Homes',
-      links: [
+  links: secoes.filter((s) => s.mostrar).map(({ text, href }) => ({ text, href })),
+  actions: linkWhatsapp
+    ? [
         {
-          text: 'SaaS',
-          href: getPermalink('/homes/saas'),
+          variant: 'primary' as const,
+          text: 'WhatsApp',
+          href: linkWhatsapp,
+          target: '_blank',
+          icon: 'tabler:brand-whatsapp',
         },
-        {
-          text: 'Startup',
-          href: getPermalink('/homes/startup'),
-        },
-        {
-          text: 'Mobile App',
-          href: getPermalink('/homes/mobile-app'),
-        },
-        {
-          text: 'Personal',
-          href: getPermalink('/homes/personal'),
-        },
-      ],
-    },
-    {
-      text: 'Pages',
-      links: [
-        {
-          text: 'Features (Anchor Link)',
-          href: getPermalink('/#features'),
-        },
-        {
-          text: 'Services',
-          href: getPermalink('/services'),
-        },
-        {
-          text: 'Pricing',
-          href: getPermalink('/pricing'),
-        },
-        {
-          text: 'About us',
-          href: getPermalink('/about'),
-        },
-        {
-          text: 'Contact',
-          href: getPermalink('/contact'),
-        },
-        {
-          text: 'Terms',
-          href: getPermalink('/terms'),
-        },
-        {
-          text: 'Privacy policy',
-          href: getPermalink('/privacy'),
-        },
-      ],
-    },
-    {
-      text: 'Landing',
-      links: [
-        {
-          text: 'Lead Generation',
-          href: getPermalink('/landing/lead-generation'),
-        },
-        {
-          text: 'Long-form Sales',
-          href: getPermalink('/landing/sales'),
-        },
-        {
-          text: 'Click-Through',
-          href: getPermalink('/landing/click-through'),
-        },
-        {
-          text: 'Product Details (or Services)',
-          href: getPermalink('/landing/product'),
-        },
-        {
-          text: 'Coming Soon or Pre-Launch',
-          href: getPermalink('/landing/pre-launch'),
-        },
-        {
-          text: 'Subscription',
-          href: getPermalink('/landing/subscription'),
-        },
-      ],
-    },
-    {
-      text: 'Blog',
-      links: [
-        {
-          text: 'Blog List',
-          href: getBlogPermalink(),
-        },
-        {
-          text: 'Article',
-          href: getPermalink('get-started-website-with-astro-tailwind-css', 'post'),
-        },
-        {
-          text: 'Article (with MDX)',
-          href: getPermalink('markdown-elements-demo-post', 'post'),
-        },
-        {
-          text: 'Category Page',
-          href: getPermalink('tutorials', 'category'),
-        },
-        {
-          text: 'Tag Page',
-          href: getPermalink('astro', 'tag'),
-        },
-      ],
-    },
-  ],
-  actions: [{ text: 'Download', href: 'https://github.com/arthelokyo/astrowind', target: '_blank' }],
+      ]
+    : [],
 };
+
+const { contato, redesSociais } = cliente;
 
 export const footerData = {
   links: [
     {
-      title: 'Product',
+      title: 'Contato',
       links: [
-        { text: 'Features', href: getPermalink('/#features') },
-        { text: 'Pricing', href: getPermalink('/pricing') },
-        { text: 'Services', href: getPermalink('/services') },
-        { text: 'Blog', href: getBlogPermalink() },
-      ],
+        linkWhatsapp && { text: 'WhatsApp', href: linkWhatsapp },
+        contato.telefone && { text: contato.telefone, href: linkTelefone },
+        contato.email && { text: contato.email, href: `mailto:${contato.email}` },
+        contato.endereco && {
+          text: contato.endereco,
+          href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contato.endereco)}`,
+        },
+      ].filter((l): l is { text: string; href: string } => Boolean(l)),
     },
     {
-      title: 'Demos',
-      links: [
-        { text: 'SaaS', href: getPermalink('/homes/saas') },
-        { text: 'Startup', href: getPermalink('/homes/startup') },
-        { text: 'Mobile App', href: getPermalink('/homes/mobile-app') },
-        { text: 'Personal', href: getPermalink('/homes/personal') },
-        { text: 'Landing pages', href: getPermalink('/landing/lead-generation') },
-      ],
+      title: 'Horário',
+      links: contato.horario.map((linha) => ({ text: linha })),
     },
-    {
-      title: 'Resources',
-      links: [
-        { text: 'Documentation', href: 'https://github.com/arthelokyo/astrowind#readme' },
-        { text: 'Skills for AI agents', href: 'https://github.com/arthelokyo/astrowind/tree/main/.agents/skills' },
-        { text: 'Releases', href: 'https://github.com/arthelokyo/astrowind/releases' },
-        { text: 'Discussions', href: 'https://github.com/arthelokyo/astrowind/discussions' },
-      ],
-    },
-    {
-      title: 'Company',
-      links: [
-        { text: 'About', href: getPermalink('/about') },
-        { text: 'Contact', href: getPermalink('/contact') },
-        { text: 'Report an issue', href: 'https://github.com/arthelokyo/astrowind/issues' },
-        { text: 'License', href: 'https://github.com/arthelokyo/astrowind/blob/main/LICENSE.md' },
-      ],
-    },
-  ],
-  secondaryLinks: [
-    { text: 'Terms', href: getPermalink('/terms') },
-    { text: 'Privacy Policy', href: getPermalink('/privacy') },
-  ],
+  ].filter((coluna) => coluna.links.length > 0),
+  secondaryLinks: [{ text: 'Política de privacidade', href: getPermalink('/privacidade') }],
   socialLinks: [
-    { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
-    { ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/arthelokyo/astrowind' },
-  ],
-  footNote: `
-    Made by <a class="text-blue-600 underline dark:text-muted" href="https://arthelokyo.com"> Arthelokyo</a> · All rights reserved.
-  `,
+    redesSociais.instagram && { ariaLabel: 'Instagram', icon: 'tabler:brand-instagram', href: redesSociais.instagram },
+    redesSociais.facebook && { ariaLabel: 'Facebook', icon: 'tabler:brand-facebook', href: redesSociais.facebook },
+    redesSociais.tiktok && { ariaLabel: 'TikTok', icon: 'tabler:brand-tiktok', href: redesSociais.tiktok },
+    redesSociais.youtube && { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: redesSociais.youtube },
+    linkWhatsapp && { ariaLabel: 'WhatsApp', icon: 'tabler:brand-whatsapp', href: linkWhatsapp },
+  ].filter((l): l is { ariaLabel: string; icon: string; href: string } => Boolean(l)),
+  footNote: `© ${ano} ${cliente.nome} · Todos os direitos reservados.`,
 };

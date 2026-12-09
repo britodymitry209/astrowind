@@ -2,10 +2,24 @@ import fs from 'node:fs';
 import os from 'node:os';
 import type { AstroConfig, AstroIntegration } from 'astro';
 
+import merge from 'lodash.merge';
+
 import configBuilder, { type Config } from './utils/configBuilder';
 import loadConfig from './utils/loadConfig';
 
-export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegration => {
+export interface AstrowindOptions {
+  config?: string | Config;
+  /** Values merged over the loaded config (e.g. built from `src/cliente.ts`). */
+  overrides?: Config;
+  /** Extra files that restart the dev server when they change. */
+  watchFiles?: string[];
+}
+
+export default ({
+  config: _themeConfig = 'src/config.yaml',
+  overrides = {},
+  watchFiles = [],
+}: AstrowindOptions = {}): AstroIntegration => {
   let cfg: AstroConfig;
   return {
     name: 'astrowind-integration',
@@ -25,7 +39,7 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
         const virtualModuleId = 'astrowind:config';
         const resolvedVirtualModuleId = '\0' + virtualModuleId;
 
-        const rawJsonConfig = (await loadConfig(_themeConfig)) as Config;
+        const rawJsonConfig = merge({}, (await loadConfig(_themeConfig)) as Config, overrides) as Config;
         const { SITE, I18N, METADATA, APP_BLOG, UI, ANALYTICS } = configBuilder(rawJsonConfig);
 
         updateConfig({
@@ -59,6 +73,10 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
             ],
           },
         });
+
+        for (const file of watchFiles) {
+          addWatchFile(new URL(file, config.root));
+        }
 
         if (typeof _themeConfig === 'string') {
           addWatchFile(new URL(_themeConfig, config.root));
