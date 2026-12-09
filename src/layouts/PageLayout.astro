@@ -2,7 +2,8 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/widgets/Header.astro';
 import Footer from '~/components/widgets/Footer.astro';
-import Announcement from '~/components/widgets/Announcement.astro';
+import BotaoWhatsapp from '~/components/cliente/BotaoWhatsapp.astro';
+import { cliente } from '~/cliente';
 
 import { headerData, footerData } from '~/navigation';
 
@@ -26,10 +27,16 @@ const { metadata } = Astro.props;
     goes missing on that page.
   */
   }
-  {Astro.slots.has('announcement') ? <slot name="announcement" /> : <Announcement />}
-  {Astro.slots.has('header') ? <slot name="header" /> : <Header {...headerData} isSticky showRssFeed showToggleTheme />}
+  {Astro.slots.has('announcement') && <slot name="announcement" />}
+  {
+    cliente.avisoPrevia && (
+      <div class="bg-amber-300 text-amber-950 text-center text-sm font-medium px-4 py-2">{cliente.avisoPrevia}</div>
+    )
+  }
+  {Astro.slots.has('header') ? <slot name="header" /> : <Header {...headerData} isSticky />}
   <main class="flex-1">
     <slot />
   </main>
   {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}
+  <BotaoWhatsapp />
 </Layout>

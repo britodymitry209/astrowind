@@ -1,0 +1,109 @@
+---
+// Seção de contato: WhatsApp, telefone, e-mail, endereço, horário e mapa.
+import { Icon } from 'astro-icon/components';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Button from '~/components/ui/Button.astro';
+import { cliente, linkWhatsapp, linkTelefone } from '~/cliente';
+
+export interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const { id = 'contato', title = 'Fale com a gente', subtitle = '' } = Astro.props;
+const { contato } = cliente;
+
+const itens = [
+  contato.whatsapp && {
+    icone: 'tabler:brand-whatsapp',
+    titulo: 'WhatsApp',
+    texto: contato.telefone || 'Clique para conversar',
+    href: linkWhatsapp,
+  },
+  contato.telefone && { icone: 'tabler:phone', titulo: 'Telefone', texto: contato.telefone, href: linkTelefone },
+  contato.email && { icone: 'tabler:mail', titulo: 'E-mail', texto: contato.email, href: `mailto:${contato.email}` },
+  contato.endereco && {
+    icone: 'tabler:map-pin',
+    titulo: 'Endereço',
+    texto: contato.endereco,
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contato.endereco)}`,
+  },
+].filter(Boolean) as Array<{ icone: string; titulo: string; texto: string; href: string }>;
+
+const mapa =
+  contato.mostrarMapa && contato.endereco
+    ? `https://www.google.com/maps?q=${encodeURIComponent(contato.endereco)}&output=embed`
+    : '';
+---
+
+<WidgetWrapper id={id} containerClass="max-w-6xl mx-auto">
+  <Headline title={title} subtitle={subtitle} />
+
+  <div class:list={['grid gap-8', mapa ? 'md:grid-cols-2' : 'max-w-xl mx-auto']}>
+    <div class="flex flex-col gap-4">
+      {
+        itens.map((item) => (
+          <a
+            href={item.href}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+            rel={item.href.startsWith('http') ? 'noopener' : undefined}
+            class="flex items-start gap-4 p-4 rounded-lg border border-gray-200 dark:border-slate-700 hover:border-primary transition-colors"
+          >
+            <span class="flex shrink-0 items-center justify-center w-11 h-11 rounded-full bg-primary text-white">
+              <Icon name={item.icone} class="w-6 h-6" />
+            </span>
+            <span>
+              <span class="block font-semibold text-heading">{item.titulo}</span>
+              <span class="block text-muted break-words">{item.texto}</span>
+            </span>
+          </a>
+        ))
+      }
+
+      {
+        contato.horario.length > 0 && (
+          <div class="flex items-start gap-4 p-4 rounded-lg border border-gray-200 dark:border-slate-700">
+            <span class="flex shrink-0 items-center justify-center w-11 h-11 rounded-full bg-primary text-white">
+              <Icon name="tabler:clock" class="w-6 h-6" />
+            </span>
+            <span>
+              <span class="block font-semibold text-heading">Horário de funcionamento</span>
+              {contato.horario.map((linha) => (
+                <span class="block text-muted">{linha}</span>
+              ))}
+            </span>
+          </div>
+        )
+      }
+
+      {
+        linkWhatsapp && (
+          <div class="pt-2">
+            <Button
+              variant="primary"
+              href={linkWhatsapp}
+              target="_blank"
+              icon="tabler:brand-whatsapp"
+              text="Chamar no WhatsApp"
+              class="w-full sm:w-auto"
+            />
+          </div>
+        )
+      }
+    </div>
+
+    {
+      mapa && (
+        <iframe
+          src={mapa}
+          title={`Mapa: ${contato.endereco}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full min-h-80 h-full rounded-lg border-0"
+        />
+      )
+    }
+  </div>
+</WidgetWrapper>

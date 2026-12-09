@@ -14,6 +14,7 @@ import compress from 'astro-compress';
 import type { AstroIntegration } from 'astro';
 
 import astrowind from './vendor/integration';
+import { cliente } from './src/cliente';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
 
@@ -95,6 +96,18 @@ export default defineConfig({
 
     astrowind({
       config: './src/config.yaml',
+      // Nome, endereço e descrição do site vêm de src/cliente.ts.
+      overrides: {
+        site: { name: cliente.nome, site: cliente.enderecoDoSite },
+        metadata: {
+          title: { default: cliente.nome, template: `%s | ${cliente.nome}` },
+          description: cliente.descricao,
+          openGraph: { siteName: cliente.nome },
+          // Prévias não aparecem no Google.
+          ...(cliente.avisoPrevia ? { robots: { index: false, follow: false } } : {}),
+        },
+      },
+      watchFiles: ['./src/cliente.ts'],
     }),
   ],
 
